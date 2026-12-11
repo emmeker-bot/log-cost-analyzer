@@ -20,7 +20,7 @@ Python 3.10+, `tabulate`, and Python standard-library modules (`csv`, `datetime`
 
 # Project structure
 ```text
-advanced-log-cost-analyzer/
+log-cost-analyzer/
 ├── main.py            # Command-line entry point
 ├── parsers.py         # Log and billing parsers
 ├── report.py          # Aggregation, tables, and exports
