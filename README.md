@@ -107,3 +107,9 @@ python main.py app.log billing.csv
 
 # How to run it
 Run from the project folder. Output files are written to the current working directory. Missing input files or invalid billing data produce an error and exit status 1. The CSV combines service and team rows using a `section` column.
+
+
+
+# Author
+
+[Andy Olisaemeka ==> emmeker@gmail.com]
