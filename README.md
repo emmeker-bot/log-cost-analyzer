@@ -75,20 +75,20 @@ payments	1961.05	1950.00	Yes
 Malformed log lines skipped: 2
 Busiest minute: `2026-11-20 09:01` (2 events; tied minutes are resolved by earliest timestamp)
 
-Output files
+# Output files
 `report.json` contains service counts, team totals, malformed-line count, and busiest-minute details.
 `report.csv` combines service and team summaries. The `section` column distinguishes the two record types; fields not relevant to a section are blank.
-How it works
+
+# How it works
 `parsers.py` validates log timestamps and levels, retains full messages, and reads billing CSV values as `Decimal`.
 `report.py` aggregates service and team metrics, finds the busiest minute, formats terminal tables, and writes exports.
 `main.py` validates the command-line arguments and coordinates processing. Missing inputs or invalid billing data produce a clear error and exit status 1.
 Git hygiene
 The `.gitignore` excludes `.venv/`, `__pycache__/`, and `*.pyc`. Commit `requirements.txt`, not the virtual environment.
-Notes
+
+# Notes
 The included log and billing records are sample data. The cost figures use the source file's units; no currency is assumed. This project is a command-line batch analyzer, not a live monitoring system.
 
-
-======
 Parses `app.log` and `billing.csv`, counts ERROR/WARNING events per service, aggregates team costs and budgets, flags over-budget teams, skips malformed log lines, and identifies the busiest minute. Exports `report.json` and `report.csv`.
 
 ## Requirements
@@ -98,11 +98,12 @@ Python 3.10 or newer.
 ```bash
 python -m venv .venv
 ```
-Activate on Windows PowerShell: `.venv\\Scripts\\Activate.ps1` (use a single backslash when typing). On macOS/Linux: `source .venv/bin/activate`.
+Activate on Windows PowerShell: `.venv\Scripts\Activate.ps1`. On macOS/Linux: `source .venv/bin/activate`.
 
 ```bash
 python -m pip install -r requirements.txt
 python main.py app.log billing.csv
 ```
 
+# How to run it
 Run from the project folder. Output files are written to the current working directory. Missing input files or invalid billing data produce an error and exit status 1. The CSV combines service and team rows using a `section` column.
