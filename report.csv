@@ -1,0 +1,9 @@
+section,name,errors,warnings,cost,budget,over_budget
+service,web,2,5,,,
+service,db,2,3,,,
+service,auth,1,2,,,
+service,payments,1,1,,,
+team,platform,,,1646.15,2050.00,No
+team,data,,,1700.80,1500.00,Yes
+team,analytics,,,665.10,1000.00,No
+team,payments,,,1961.05,1950.00,Yes
